@@ -1,0 +1,40 @@
+================================================================================
+UNBOUND — Procedural Endless Open World Generator for Unity 6 URP
+================================================================================
+
+UNBOUND generates endless, connected, gameplay-ready open worlds for Unity 6 URP
+that remain 100% editable by hand at any time — with zero-GC pooled streaming
+and strict per-frame millisecond budgets.
+
+QUICK START (3 STEPS)
+--------------------------------------------------------------------------------
+1. Copy the "Unbound" folder into your Unity 6 (6000.x) URP project's Assets/
+   directory (make sure URP and optionally Burst/Mathematics packages are installed).
+2. In the Unity Editor top menu, run:
+     GameObject > Unbound > Create World Streamer
+   or
+     Tools > Unbound > Setup Demo World
+3. Assign your Player (or Main Camera) to WorldStreamer.Target and press Play —
+   or enable "Stream In Editor" on WorldStreamerInEditor to fly around and
+   sculpt/paint/place POIs directly in the Scene View.
+
+HAND-EDITING AN ENDLESS PROCEDURAL WORLD
+--------------------------------------------------------------------------------
+- Select any streamed ChunkRoot in the Scene View and use standard Unity Terrain
+  tools (Raise/Lower, Smooth, Paint Texture) — Unbound records sparse delta
+  overrides in ManualEditOverlay so your manual edits persist across reloads
+  and seed-preserving regenerations.
+- Drop a POIArea or hand-placed POI anywhere in the world to override biome
+  affinity, flatten buildable pads, and automatically connect roads via A*.
+
+URP VOLUMETRIC FOG (RENDER GRAPH)
+--------------------------------------------------------------------------------
+1. Select your URP Renderer Asset (e.g. PC_Renderer) and add the Renderer
+   Feature: "Volumetric Fog Feature" (Unbound/VolumetricFogFeature).
+2. Assign the shader "Unbound/VolumetricFog" (Assets/Unbound/Shaders/).
+3. Add a Global Volume with a "Unbound/Volumetric Fog" override to tune
+   density, height falloff, scattering color, and distance fade.
+
+DOCUMENTATION
+--------------------------------------------------------------------------------
+See Assets/Unbound/Documentation/Architecture.md for the full technical guide.
