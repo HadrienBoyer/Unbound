@@ -12,7 +12,7 @@ namespace Unbound.POI
     /// </summary>
     public struct POIPathJob : IJob
     {
-        [ReadOnly] public NativeArray<float> HeightGrid;
+        [Unity.Collections.ReadOnly] public NativeArray<float> HeightGrid;
         public int GridWidth;
         public int GridHeight;
         public Vector2Int StartCell;

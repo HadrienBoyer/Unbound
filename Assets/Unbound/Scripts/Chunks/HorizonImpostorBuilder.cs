@@ -35,7 +35,7 @@ namespace Unbound.Chunks
         public int NoiseOctaves;
         public int Seed;
 
-        [ReadOnly] public NativeArray<BiomeProfileData> Biomes;
+        [Unity.Collections.ReadOnly] public NativeArray<BiomeProfileData> Biomes;
         [WriteOnly] public NativeArray<Vector3> OutVertices;
         [WriteOnly] public NativeArray<Color32> OutColors;
 

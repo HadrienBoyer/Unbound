@@ -47,9 +47,9 @@ namespace Unbound.Build
         public int NoiseOctaves;
         public int Seed;
 
-        [ReadOnly] public NativeArray<BiomeProfileData> Biomes;
-        [ReadOnly] public NativeArray<BurstPOIStamp> POIs;
-        [ReadOnly] public NativeArray<BurstRoadSegment> Roads;
+        [Unity.Collections.ReadOnly] public NativeArray<BiomeProfileData> Biomes;
+        [Unity.Collections.ReadOnly] public NativeArray<BurstPOIStamp> POIs;
+        [Unity.Collections.ReadOnly] public NativeArray<BurstRoadSegment> Roads;
 
         [WriteOnly] public NativeArray<float> OutHeights;
         [WriteOnly] public NativeArray<float> OutRoadMask;
