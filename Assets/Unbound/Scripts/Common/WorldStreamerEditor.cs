@@ -1,13 +1,15 @@
 #if UNITY_EDITOR
 using UnityEditor;
 using UnityEngine;
+using Unbound.Quests;
 using Unbound.World;
 
 namespace Unbound.Common
 {
     /// <summary>
     /// Custom Inspector for WorldStreamer adding a prominent One-Click Setup button
-    /// to generate and apply Unbound dummy data, plus quick rebuild and status diagnostics.
+    /// to generate and apply Unbound dummy data (biomes, terrain layers, vegetation, POIs, quests),
+    /// plus 1-click biome preset switching and live streaming status.
     /// </summary>
     [CustomEditor(typeof(WorldStreamer))]
     public sealed class WorldStreamerEditor : Editor
@@ -28,7 +30,9 @@ namespace Unbound.Common
             bool hasLayers = s.TerrainLayers != null && s.TerrainLayers.Length >= 4 && s.TerrainLayers[0] != null;
             bool hasVeg = s.VegetationRules != null && s.VegetationRules.Count > 0;
             bool hasPois = s.POICatalog != null && s.POICatalog.Count > 0;
-            bool isFullyPopulated = hasBiomes && hasLayers && hasVeg && hasPois;
+            QuestTracker tracker = streamer.GetComponent<QuestTracker>();
+            int questCount = (tracker != null && tracker.Database != null) ? tracker.Database.Quests.Count : 0;
+            bool isFullyPopulated = hasBiomes && hasLayers && hasVeg && hasPois && questCount > 0;
 
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
             EditorGUILayout.LabelField("UNBOUND Quick Setup", EditorStyles.boldLabel);
@@ -36,13 +40,13 @@ namespace Unbound.Common
             if (!isFullyPopulated)
             {
                 EditorGUILayout.HelpBox(
-                    "Some world assets are unassigned (Biomes, Terrain Layers, Vegetation, or POIs). Click below to generate dummy data and wire everything automatically.",
+                    "Some world assets are unassigned (Biomes, Terrain Layers, Vegetation, POIs, or Quests). Click below to generate dummy data and wire everything automatically.",
                     MessageType.Info);
             }
             else
             {
                 EditorGUILayout.LabelField(
-                    $"Ready — Biomes: OK | Layers: {s.TerrainLayers.Length} | Veg: {s.VegetationRules.Count} | POIs: {s.POICatalog.Count}",
+                    $"Ready — Biomes: OK | Layers: {s.TerrainLayers.Length} | Veg: {s.VegetationRules.Count} | POIs: {s.POICatalog.Count} | Quests: {questCount}",
                     EditorStyles.miniLabel);
             }
 
@@ -63,6 +67,24 @@ namespace Unbound.Common
             if (GUILayout.Button("Rebuild World", GUILayout.Height(22f)))
             {
                 streamer.RebuildWorld();
+            }
+            EditorGUILayout.EndHorizontal();
+
+            // 1-Click Biome Preset Switcher
+            EditorGUILayout.Space(2);
+            EditorGUILayout.BeginHorizontal();
+            EditorGUILayout.LabelField("Biome Preset:", GUILayout.Width(86f));
+            if (GUILayout.Button("Temperate", EditorStyles.miniButtonLeft))
+            {
+                UnboundDummyDataGenerator.ApplyBiomePreset(streamer, DummyBiomePreset.TemperateDefault);
+            }
+            if (GUILayout.Button("Frozen North", EditorStyles.miniButtonMid))
+            {
+                UnboundDummyDataGenerator.ApplyBiomePreset(streamer, DummyBiomePreset.FrozenNorth);
+            }
+            if (GUILayout.Button("Sunscorched", EditorStyles.miniButtonRight))
+            {
+                UnboundDummyDataGenerator.ApplyBiomePreset(streamer, DummyBiomePreset.SunscorchedFrontier);
             }
             EditorGUILayout.EndHorizontal();
 
